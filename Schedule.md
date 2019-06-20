@@ -2,7 +2,7 @@ The schedule will be dynamic and frequently updated here, as common for these ki
 
 We would like therefore to ask everyone to prepare a 5-7 minute self-introduction, with 1-5 slides beside the title slide. It will be interesting to see on these slides a brief summary of one or two examples of your work related to the topic of the seminar. How have you used programming languages for data intensive applications and how satisfactory was the result and the overall experience. It is particularly interesting to hear of the areas where your techniques could be useful but are not used for some reasons, or new problem domains you are interested in exploring. If you have challenges in mind, please do collect and mention them.
 
-Please also send us the title and abstract of an optional 20-30--minute talk, expanding on your self-introduction, especially the part about challenges, wishes and unsolved problems.  Since the seminar is meant to be discussion-oriented, most of the talks will be scheduled dynamically as the discussion progresses. The time for the talk (10-40 minutes) will be determined at scheduling time. Your flexibility is greatly appreciated.
+Please also record here the title and abstract of an optional 20-30--minute talk, expanding on your self-introduction, especially the part about challenges, wishes and unsolved problems.  Since the seminar is meant to be discussion-oriented, most of the talks will be scheduled dynamically as the discussion progresses. The time for the talk (10-40 minutes) will be determined at scheduling time. Your flexibility is greatly appreciated.
 
 ## First Day
 
@@ -15,3 +15,9 @@ Since the overall topic is on bridging different layers of the software stack, w
 - Anil Madhavapeddy: Unikernels and MirageOS
 
 Given the small size of the meeting, we aim to structure the days to have talks and tutorials in the morning with breakout discussions and summaries in the afternoon. We will allocate a portion of the morning of the first day to brainstorm collectively about what some of these topics might be and add them here.
+
+## Talks
+
+### Anil Madhavapeddy
+
+*Abstract:* Osmose is a new operating system designed to run on trillions of distributed devices, with a high degree of safety across the software stack and communications protocols between devices.  It raises a number of challenges about how to program disconnected, distributed devices with lots of data pooled around the world in enclaves rather than being centrally collated. I will discuss the overall architecture and motivation behind Osmose, describe the unikernel-based software stack, and raise some challenges around the communications methods.
