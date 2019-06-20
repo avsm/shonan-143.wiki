@@ -1,0 +1,13 @@
+## Travel
+
+Attendees should aim to check into Shonan on Sunday June 30 2019.  Please note
+that travel to Shonan can be a little tricky if it's your first time in Japan,
+so please refer to the [Shonan access guide](https://www.shonan-village.co.jp/eng/access/) ahead of your travel.
+
+If you would like to meet other people at the airport to travel together,
+then please place your flight arrival time here so that we can coordinate.
+Remember that the wiki is public, so we can also use email for phone numbers.
+
+- Anil Madhavapeddy: 30th June 11:15 (BA005 from LHR)
+- *<your name here>*
+
