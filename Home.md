@@ -9,6 +9,7 @@ final report once the meeting has concluded.
 - *Homepage*: https://shonan.nii.ac.jp/seminars/143/
 
 - [[Local Arrangements]]
+- [[Schedule]]
 
 ## Abstract
 
