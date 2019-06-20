@@ -8,7 +8,7 @@ final report once the meeting has concluded.
 - *Organisers*: Suresh Jaganathan, Oleg Kiselov, Anil Madhavapeddy, KC Sivaramakrishnan
 - *Homepage*: https://shonan.nii.ac.jp/seminars/143/
 
-- [Local Arrangements]
+- [[Local Arrangements]]
 
 ## Abstract
 
