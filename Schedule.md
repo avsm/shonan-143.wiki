@@ -6,9 +6,7 @@ Please also record here the title and abstract of an optional 20-30--minute talk
 
 ## First Day
 
-On the first day, we will statically schedule a few things to kick off the meeting, meant to give the overview of a field and introduce the terminology, to make sure we are all on the same page.  We are also planning a round of 5 minute 1:1 chats with all the attendees so we all get a chance to have a quick conversation at the beginning.
-
-TODO what time do we start?
+On the first day, we will statically schedule a few things to kick off the meeting, meant to give the overview of a field and introduce the terminology, to make sure we are all on the same page.  We are also planning a round of 5 minute 1:1 chats with all the attendees so we all get a chance to have a quick conversation at the beginning.  We'll plan to start at 9AM each day.
 
 Since the overall topic is on bridging different layers of the software stack, we would like some tutorials on each of these different layers, e.g., language, systems, and databases/storage.  If you would like to give one during the week, then add an entry here:
 
