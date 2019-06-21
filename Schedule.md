@@ -1,16 +1,16 @@
 The schedule will be dynamic and frequently updated here, as common for these kinds of informal meetings. We start with a round of self-introductions. From experience, self-introductions are a good scheduling tool, if kept short and to the point.
 
-We would like therefore to ask everyone to prepare a 5-7 minute self-introduction, with 1-5 slides beside the title slide. It will be interesting to see on these slides a brief summary of one or two examples of your work related to the topic of the seminar. How have you used programming languages for data intensive applications and how satisfactory was the result and the overall experience. It is particularly interesting to hear of the areas where your techniques could be useful but are not used for some reasons, or new problem domains you are interested in exploring. If you have challenges in mind, please do collect and mention them.
+We would like therefore to ask everyone to prepare a 5-7 minute self-introduction, with 1-5 slides beside the title slide. It will be interesting to see on these slides a brief summary of one or two examples of your work related to the topic of the seminar. How have you used programming languages for data-intensive applications and how satisfactory was the result and the overall experience?  It is particularly interesting to hear of the areas where your techniques could be useful but are not used for some reasons, or new problem domains you are interested in exploring. If you have challenges in mind, please do collect and mention them.
 
-Please also record here the title and abstract of an optional 20-30--minute talk, expanding on your self-introduction, especially the part about challenges, wishes and unsolved problems.  Since the seminar is meant to be discussion-oriented, most of the talks will be scheduled dynamically as the discussion progresses. The time for the talk (10-40 minutes) will be determined at scheduling time. Your flexibility is greatly appreciated.
+Please also record here the title and abstract of an optional 20-30--minute talk, expanding on your self-introduction, especially the part about challenges, wishes, and unsolved problems.  Since the seminar is meant to be discussion-oriented, most of the talks will be scheduled dynamically as the discussion progresses. The time for the talk (10-40 minutes) will be determined at scheduling time. Your flexibility is greatly appreciated.
 
 ## First Day
 
-On the first day, we will statically schedule a few things to kick off the meeting, meant to give the overview of a field and introduce the terminology, to make sure we are all on the same page.  We are also planning a round of 5 minute 1:1 chats with all the attendees so we all get a chance to have a quick conversation at the beginning 
+On the first day, we will statically schedule a few things to kick off the meeting, meant to give the overview of a field and introduce the terminology, to make sure we are all on the same page.  We are also planning a round of 5 minute 1:1 chats with all the attendees so we all get a chance to have a quick conversation at the beginning.
 
 TODO what time do we start?
 
-Since the overall topic is on bridging different layers of the software stack, we would like some tutorials on each of these different layers, e.g., language, systems, and databases.  If you would like to give one during the week, then add an entry here:
+Since the overall topic is on bridging different layers of the software stack, we would like some tutorials on each of these different layers, e.g., language, systems, and databases/storage.  If you would like to give one during the week, then add an entry here:
 
 - Anil Madhavapeddy: Unikernels and MirageOS
 
