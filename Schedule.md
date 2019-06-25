@@ -8,13 +8,15 @@ Please also record here the title and abstract of an optional 20-30--minute talk
 
 On the first day, we will statically schedule a few things to kick off the meeting, meant to give the overview of a field and introduce the terminology, to make sure we are all on the same page.  We are also planning a round of 5 minute 1:1 chats with all the attendees so we all get a chance to have a quick conversation at the beginning.  We'll plan to start at 9AM each day.
 
-Since the overall topic is on bridging different layers of the software stack, we would like some tutorials on each of these different layers, e.g., language, systems, and databases/storage.  If you would like to give one during the week, then add an entry here:
-
-- Anil Madhavapeddy: Unikernels and MirageOS
+Since the overall topic is on bridging different layers of the software stack, we would like some **tutorials** on each of these different layers, e.g., language, systems, and databases/storage.  If you would like to give one during the week, then add an entry in the [tutorials section](#Tutorials).
 
 Given the small size of the meeting, we aim to structure the days to have talks and tutorials in the morning with breakout discussions and summaries in the afternoon. We will allocate a portion of the morning of the first day to brainstorm collectively about what some of these topics might be and add them here.
 
-# Talks
+## Tutorials
+
+- Anil Madhavapeddy: Unikernels and MirageOS
+
+## Talks
 
 ### Anil Madhavapeddy
 
