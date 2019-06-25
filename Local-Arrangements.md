@@ -11,4 +11,4 @@ Remember that the wiki is public, so we can also use email for phone numbers.
 - KC Sivaramakrishnan: 30th June 07:35 (UL454 from Colombo)
 - Anil Madhavapeddy: 30th June 11:15 (BA005 from LHR)
 - Suresh Jagannathan: 30th June, 15:55 (UA 881 from ORD)
-- Aggelos Biboudis: 30th June, 22:45 (EK312 from Dubai) 
+- Aggelos Biboudis: 30th June, 22:45 @ Haneda (EK312 from Dubai) 
