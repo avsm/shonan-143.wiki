@@ -12,3 +12,6 @@ Remember that the wiki is public, so we can also use email for phone numbers.
 - Anil Madhavapeddy: 30th June 11:15 (BA005 from LHR)
 - Suresh Jagannathan: 30th June, 15:55 (UA 881 from ORD)
 - Aggelos Biboudis: 30th June, 22:45 @ Haneda (EK312 from Dubai) 
+- Ryan Newton: 30th June, 15:55 @ NRT (ANA 7009 from ORD / operated by United)
+
+
