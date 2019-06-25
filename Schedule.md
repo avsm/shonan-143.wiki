@@ -16,6 +16,7 @@ Given the small size of the meeting, we aim to structure the days to have talks 
 
 - Anil Madhavapeddy: Unikernels and MirageOS
 - KC Sivaramakrishnan: Irmin: A Git-like distributed database in OCaml
+- Suresh Jagannathan: Data-Driven Verification
 
 ## Talks
 
@@ -30,3 +31,13 @@ Given the small size of the meeting, we aim to structure the days to have talks 
 *Title:* Merging across planets: Replicated Data Types on IPFS
 
 *Abstract:* Mergeable Replicated Data Types (MRDTs) are a programming paradigm for distributed data stores that uses 3-way merge a la Git in order to resolve conflicting updates across replicas. Unlike CRDTs, MRDTs allow the developer to quickly implement new replicated data types by composing other MRDTs. MRDTs are also amenable to automated verification since the interesting merge semantics are captured in the *sequential* 3-way merge function. However, the 3-way merge imposes significant demands on the storage layer which needs to keep track of the causal history of the operations and efficiently store previous versions of the data structures. For this purpose, we utilize Irmin, a pure OCaml implementation of Git. We notice that Git remote protocol for synchronization across multiple nodes is not really suitable for MRDTs which generates a very large number of small objects. In this talk, I'll discuss some early work on using [Interplanetary File System (IPFS)](https://ipfs.io/), a peer-to-peer hypermedia protocol as a network layer for MRDTs on Irmin. If time permits, I will discuss [IPLD](https://ipld.io/), a unified data model for the web, and how it might make the problem of solving distributed garbage collection for MRDTs easier. 
+
+### Suresh Jagannathan
+
+*Title:* Data-Driven Verification
+
+*Abstract:* Despite decades of investigation, software systems remain vulnerable to defects.  A central reason why such systems cannot be constructed with the same degree of reliability as other engineered artifacts is the lack of automated tools that can synthesize meaningful specifications that can be used to offload the burden of correctness verification.  These issues are exacerbated in increasingly important domains such as machine learning where the sophisticated structure of neural control-based architectures poses significant challenges in reasoning about their operational behaviour.
+
+This talk explores the promise of data-driven techniques as a means to overcome these challenges.  Viewing a software verifier as a source of data, providing examples, counterexamples, and input-output examples to construct hypothesis program specifications, we describe (a) SynthHorn, a verification framework that allows machine learning algorithms to interact with a verification engine to synthesize sophisticated specifications for real-world programming systems; and
+(b) SynthML, a program synthesis framework that synthesizes programmatic specifications of complex reinforcement learning models, which can be used to guarantee that a neural controller will never violate a logical safety property, even when it is deployed in previously unobserved environments.  We argue that these instances offer compelling evidence that data-driven methods can help meaningfully improve the trustworthiness of modern-day software systems.
+
