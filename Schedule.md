@@ -15,6 +15,7 @@ Given the small size of the meeting, we aim to structure the days to have talks 
 ## Tutorials
 
 - Anil Madhavapeddy: Unikernels and MirageOS
+- KC Sivaramakrishnan: Irmin: A Git-like distributed database in OCaml
 
 ## Talks
 
