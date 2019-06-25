@@ -21,4 +21,12 @@ Given the small size of the meeting, we aim to structure the days to have talks 
 
 ### Anil Madhavapeddy
 
+*Title:* Osmose: An Architecture for Interspatial Communication
+
 *Abstract:* Osmose is a new operating system designed to run on trillions of distributed devices, with a high degree of safety across the software stack and communications protocols between devices.  It raises a number of challenges about how to program disconnected, distributed devices with lots of data pooled around the world in enclaves rather than being centrally collated. I will discuss the overall architecture and motivation behind Osmose, describe the unikernel-based software stack, and raise some challenges around the communications methods.
+
+### KC Sivaramakrishnan
+
+*Title:* Merging across planets: Replicated Data Types on IPFS
+
+*Abstract:* Mergeable Replicated Data Types (MRDTs) are a programming paradigm for distributed data stores that uses 3-way merge a la Git in order to resolve conflicting updates across replicas. Unlike CRDTs, MRDTs allow the developer to quickly implement new replicated data types by composing other MRDTs. MRDTs are also amenable to automated verification since the interesting merge semantics are captured in the *sequential* 3-way merge function. However, the 3-way merge imposes significant demands on the storage layer which needs to keep track of the causal history of the operations and efficiently store previous versions of the data structures. For this purpose, we utilize Irmin, a pure OCaml implementation of Git. We notice that Git remote protocol for synchronization across multiple nodes is not really suitable for MRDTs which generates a very large number of small objects. In this talk, I'll discuss some early work on using [Interplanetary File System (IPFS)](https://ipfs.io/), a peer-to-peer hypermedia protocol as a network layer for MRDTs on Irmin. If time permits, I will discuss [IPLD](https://ipld.io/), a unified data model for the web, which makes the problem of solving distributed garbage collection for MRDTs easier. 
