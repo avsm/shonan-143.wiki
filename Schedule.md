@@ -14,7 +14,7 @@ Since the overall topic is on bridging different layers of the software stack, w
 
 Given the small size of the meeting, we aim to structure the days to have talks and tutorials in the morning with breakout discussions and summaries in the afternoon. We will allocate a portion of the morning of the first day to brainstorm collectively about what some of these topics might be and add them here.
 
-# Talks
+# Talks
 
 ### Anil Madhavapeddy
 
