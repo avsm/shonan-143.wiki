@@ -15,7 +15,6 @@ Given the small size of the meeting, we aim to structure the days to have talks 
 ## Tutorials
 
 - Anil Madhavapeddy: Unikernels and MirageOS
-- KC Sivaramakrishnan: Irmin: A Git-like distributed database in OCaml
 - Suresh Jagannathan: Data-Driven Verification
 
 ## Talks
@@ -31,6 +30,12 @@ Given the small size of the meeting, we aim to structure the days to have talks 
 *Title:* Merging across planets: Replicated Data Types on IPFS
 
 *Abstract:* Mergeable Replicated Data Types (MRDTs) are a programming paradigm for distributed data stores that uses 3-way merge a la Git in order to resolve conflicting updates across replicas. Unlike CRDTs, MRDTs allow the developer to quickly implement new replicated data types by composing other MRDTs. MRDTs are also amenable to automated verification since the interesting merge semantics are captured in the *sequential* 3-way merge function. However, the 3-way merge imposes significant demands on the storage layer which needs to keep track of the causal history of the operations and efficiently store previous versions of the data structures. For this purpose, we utilize Irmin, a pure OCaml implementation of Git. We notice that Git remote protocol for synchronization across multiple nodes is not really suitable for MRDTs which generates a very large number of small objects. In this talk, I'll discuss some early work on using [Interplanetary File System (IPFS)](https://ipfs.io/), a peer-to-peer hypermedia protocol as a network layer for MRDTs on Irmin. If time permits, I will discuss [IPLD](https://ipld.io/), a unified data model for the web, and how it might make the problem of solving distributed garbage collection for MRDTs easier. 
+
+### KC Sivaramakrishnan
+
+*Title:* Relational Reasoning for Mergeable Replicated Data Types
+
+*Abstract:* Programming geo-replicated distributed systems is challenging given the complexity of reasoning about different evolving states on different replicas. Existing approaches to this problem impose a significant burden on application developers to consider the effect of how operations performed on one replica are witnessed and applied on others. To alleviate these challenges, we present a fundamentally different approach to programming in the presence of replicated state. Our insight is based on the use of invertible relational specifications of an inductively-defined data type as a mechanism to capture salient aspects of the data type relevant to how its different instances can be safely merged in a replicated environment. Importantly, because these specifications only address a data type's (static) structural properties, their formulation does not require exposing low-level system-level details concerning asynchrony, replication, visibility, etc. As a consequence, our framework enables the correct-by-construction synthesis of rich merge functions over arbitrarily complex (i.e., composable) data types. In this talk, I'll show that the use of a rich relational specification language allows us to extract sufficient conditions to automatically derive merge functions that have meaningful non-trivial convergence properties.
 
 ### Suresh Jagannathan
 
