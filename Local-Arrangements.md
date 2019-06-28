@@ -16,5 +16,6 @@ Remember that the wiki is public, so we can also use email for phone numbers.
 - Annette Bieniusa: 30th June, 12:15 @ Haneda (LH 716 from Frankfurt)
 - Lindsey Kuper: 30th June, 15:25 @ NRT (ANA NH 7 from SFO)
 - Tiark Rompf: 27th June, spending the weekend in Tokyo
+- Christopher Meiklejohn: 30th June, 13:30 @ NRT (DL 167 from SEA)
 
 
