@@ -46,3 +46,9 @@ Given the small size of the meeting, we aim to structure the days to have talks 
 This talk explores the promise of data-driven techniques as a means to overcome these challenges.  Viewing a software verifier as a source of data, providing examples, counterexamples, and input-output examples to construct hypothesis program specifications, we describe (a) SynthHorn, a verification framework that allows machine learning algorithms to interact with a verification engine to synthesize sophisticated specifications for real-world programming systems; and
 (b) SynthML, a program synthesis framework that synthesizes programmatic specifications of complex reinforcement learning models, which can be used to guarantee that a neural controller will never violate a logical safety property, even when it is deployed in previously unobserved environments.  We argue that these instances offer compelling evidence that data-driven methods can help meaningfully improve the trustworthiness of modern-day software systems.
 
+
+### Peter Braam
+
+*Title:* PL and Specifications for Data Intensive Computing
+
+*Abstract:* The design of computing for the massive Square Kilometer Array (SKA) radio telescope encountered severe difficulties in selecting execution environments such as domain specific languages.  In the talk I will explain the difficulties we encountered and suggest a new kind of specification methodology that, if implemented, should be more helpful and systematic in arriving at solutions for grand challenge compute problems.
