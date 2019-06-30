@@ -76,5 +76,15 @@ This talk explores the promise of data-driven techniques as a means to overcome 
  that accelerated code from regular GHC programs utilizing the full
  library ecosystem.
 
+### Lindsey Kuper
+
+*Title*: Toward Domain-Specific Solvers for Distributed Consistency
+
+To guard against machine failures, modern internet services store multiple _replicas_ of the same application data within and across data centers, which introduces the problem of keeping geo-distributed replicas _consistent_ with one another in the face of network partitions and unpredictable message latency. To avoid costly and conservative synchronization protocols, many real-world systems provide only _weak_ consistency guarantees (e.g., eventual, causal, or PRAM consistency), which permit certain kinds of disagreement among replicas.
+
+There has been much recent interest in language support for specifying and verifying such consistency properties. Although these properties are usually beyond the scope of what traditional type checkers or compiler analyses can guarantee, _solver-aided languages_ are up to the task. Inspired by systems like [Liquid Haskell](https://dl.acm.org/citation.cfm?doid=2633357.2633366) and [Rosette](https://dl.acm.org/citation.cfm?doid=2594291.2594340), we believe that close integration between a language and a solver is the right path to consistent-by-construction distributed applications.  Unfortunately, verifying distributed consistency properties requires reasoning about transitive relations (e.g., causality or happens-before), partial orders (e.g., the lattice of replica states under a convergent merge operation), and properties relevant to message processing or API invocation (e.g., commutativity and idempotence) that cannot be easily or efficiently carried out by general-purpose SMT solvers that lack _native_ support for this kind of reasoning.
+
+We argue that domain-specific SMT-based tools that exploit the mathematical foundations of distributed consistency would enable both more efficient verification and improved ease of use for domain experts. The principle of _exploiting domain knowledge for efficiency and expressivity_ that has borne fruit elsewhere -- such as in the development of high-performance domain-specific languages that trade off generality to gain both performance and productivity -- also applies here. Languages augmented with domain-specific, _consistency-aware_ solvers would support the rapid implementation of formally verified programming abstractions that guarantee distributed consistency. In the long run, we aim to democratize the development of such domain-specific solvers by creating a _framework for domain-specific solver development_ that brings new theory solver implementation within the reach of programmers who are not necessarily SMT solver internals experts.
+
 
 
