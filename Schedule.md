@@ -78,6 +78,8 @@ This talk explores the promise of data-driven techniques as a means to overcome 
 
 ### Lindsey Kuper
 
+(This talk will be a recap of [a paper I presented at SNAPL in May](https://users.soe.ucsc.edu/~lkuper/papers/consistency-aware-solvers-snapl19.pdf).  If I have time, I'll edit the below abstract down to better tailor it to this specialist audience.)
+
 *Title*: Toward Domain-Specific Solvers for Distributed Consistency
 
 To guard against machine failures, modern internet services store multiple _replicas_ of the same application data within and across data centers, which introduces the problem of keeping geo-distributed replicas _consistent_ with one another in the face of network partitions and unpredictable message latency. To avoid costly and conservative synchronization protocols, many real-world systems provide only _weak_ consistency guarantees (e.g., eventual, causal, or PRAM consistency), which permit certain kinds of disagreement among replicas.
