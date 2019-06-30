@@ -52,3 +52,29 @@ This talk explores the promise of data-driven techniques as a means to overcome 
 *Title:* PL and Specifications for Data Intensive Computing
 
 *Abstract:* The design of computing for the massive Square Kilometer Array (SKA) radio telescope encountered severe difficulties in selecting execution environments such as domain specific languages.  In the talk I will explain the difficulties we encountered and suggest a new kind of specification methodology that, if implemented, should be more helpful and systematic in arriving at solutions for grand challenge compute problems.
+
+
+### Ryan Newton
+
+*Title*: Gibbon: Bend the code to the data
+
+*Abstract*: In a typical data-processing program, the representation
+ of data in memory is distinct from its representation on disk.  The
+ program is forced to deserialize data in order to operate on it.  In
+ the Gibbon project, we explore an alternative: the compiler
+ transforms code to operate directly on dense representations of
+ irregular data that are also suitable for persistent storage.  Gibbon
+ is designed to enable fast traversals of tree data in particular.
+
+ Gibbon compiles a pure input language, supporting recursive functions
+ and algebraic datatypes. In this talk, we'll summarize the work on
+ Gibbon and ongoing development. This includes Gibbon's IR, which
+ extends a region calculus into a location calculus, employing a type
+ system that tracks the byte-addressed layout of all heap values.  The
+ Gibbon project's eventual goal is to integrate with GHC: to compile a
+ subset of a Haskell program through Gibbon, while seamlessly calling
+ that accelerated code from regular GHC programs utilizing the full
+ library ecosystem.
+
+
+
