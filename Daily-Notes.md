@@ -9,10 +9,13 @@ Dynamic schedule, beginning with introduction talks.
 ### Oleg Kiselyov
 
 - Generating code for HPC kernels (A Shonan Challenge)
-- Language Integrated Query integration, how to integrate and optimise generated queries and output standard SQL
-- Metcast - a practical use of some of these techniques to build a meteorological dissemination system
+- Language Integrated Query integration, how to integrate and optimise
+  generated queries and output standard SQL
+- Metcast - a practical use of some of these techniques to build a
+  meteorological dissemination system
 - Developed since 1999, people on-call to keep it operational
-- Complicated high performance stream processing (windowing, multiple producer/consumer) with big and frequently updated data
+- Complicated high performance stream processing (windowing, multiple
+  producer/consumer) with big and frequently updated data
 - What can we effectively apply code generation to?
 
 ### Anil Madhavapeddy
@@ -27,10 +30,11 @@ Dynamic schedule, beginning with introduction talks.
   interfaces that can ensure deterministic observations
 - Compact data: move from discontinuous subgraphs to compact regions, and now
   to fully serialized heaps where IO can be operated directly on.
-- The Gibbon project is a compiler for a subset of Haskell that allows a subset of code to run
-  _directly_ on the fully serialised heap.
-- Also working on reproducible containers ([cloudseal.io](http://cloudseal.io)) which is important
-  to data processing in order to provide machine independence.
+- The Gibbon project is a compiler for a subset of Haskell that allows a subset
+  of code to run _directly_ on the fully serialised heap.
+- Also working on reproducible containers ([cloudseal.io](http://cloudseal.io))
+  which is important to data processing in order to provide machine
+  independence.
 
 ### Tiark Rompf
 
@@ -40,13 +44,13 @@ Dynamic schedule, beginning with introduction talks.
 - How far can we push squashing the stack?  Can we have an end-to-end native
   data path based around metaprogramming so that there is no perf cost?
 - Initial results with Relational+ML are extremely good. 
-- Flare/Lantern are two systems that connect back-propagation with delimcc
-  and fit very well with metaprogramming ideas.
+- Flare/Lantern are two systems that connect back-propagation with delimcc and
+  fit very well with metaprogramming ideas.
 - Combining metaprogramming techniques with verification -- connecting code
   with invariants and generating code with annotations that can be used by
   existing verification systems.
-- How can we combine the high level work here with unikernels and other
-  low level systems techniques?
+- How can we combine the high level work here with unikernels and other low
+  level systems techniques?
 
 ### Aggelos Biboudis
 
@@ -65,10 +69,10 @@ Dynamic schedule, beginning with introduction talks.
   guarantees expansion), match types (computing new types), macros (generating
   metaprogramming with quotes/splices), multi-stage programming (runtime code
   generation), and analytical metaprogramming with TASTy-Reflect.
-- Looking for inspiration for data-intensive problems with principled
-  code generation. Inspiration for type-level meta-programming case studies
-  (such as Yallop's Staging Generic Programming), how to work with
-  heterogenous hardware (GPU-main memory transitions).
+- Looking for inspiration for data-intensive problems with principled code
+  generation. Inspiration for type-level meta-programming case studies (such as
+  Yallop's Staging Generic Programming), how to work with heterogenous hardware
+  (GPU-main memory transitions).
 
 ### Christopher Meiklejohn
 
@@ -86,14 +90,14 @@ Dynamic schedule, beginning with introduction talks.
 - Filibuster is a fault-injection framework <...>
 - Reactive Machine: programming system for composing cloud services reliably.
   Compose activities across APIs with at-least-once guarantees. Supports
-  stateful entities and locks during orchestrations. One example used
-  was Uber who can double-allocate drivers since they want to stay eventually
-  consistent in their data model.  Compiles to deterministic state machine
-  that is replayable and durable. Targeted to Ambrosia or Azure.  Has been
-  productised in "Azure Durable Functions v2.0" by Sebastian Burkhardt
-  after his internship with Azure team.
-- Interested in deterministic programming as an essential component of
-  any large scale data intensive system.
+  stateful entities and locks during orchestrations. One example used was Uber
+  who can double-allocate drivers since they want to stay eventually consistent
+  in their data model.  Compiles to deterministic state machine that is
+  replayable and durable. Targeted to Ambrosia or Azure.  Has been productised
+  in "Azure Durable Functions v2.0" by Sebastian Burkhardt after his internship
+  with Azure team.
+- Interested in deterministic programming as an essential component of any
+  large scale data intensive system.
 
 ### Annette Bieniusa
 
@@ -130,9 +134,9 @@ Dynamic schedule, beginning with introduction talks.
 - Lattice-based data structures for deterministic programming and then
   non-invasive DSLs for productive parallelism.  Write portions of Julia code
   in a subset of Julia that compiles to fast parallel code.  Looking for the
-  _right_ high-level abstractions to enable efficient computation.  Also
-  been working on SMT-based verification for neural networks -- another example
-  of finding the right high level abstraction.
+  _right_ high-level abstractions to enable efficient computation.  Also been
+  working on SMT-based verification for neural networks -- another example of
+  finding the right high level abstraction.
 - Now excited by domain-specific solvers for distributed consistency, presented
   a SNAPL talk about this recently.
 
@@ -194,12 +198,55 @@ Dynamic schedule, beginning with introduction talks.
 - Also working on mergeable data structures that are "democratised" so that
   they are as simpe to define as normal ADTs are.  Derive a replication
   semantics from the type definition and the programmer-supplied invariants.
-- Also working on region-based memory management for stream processing
-  systems (e.g. Naiad or Dryad).
-- Grand challenge: can we automatically derive the replication semantics
-  of sequential applications?  Develop it locally on a database and then
-  (guided by invariants, test cases, traces, user input) to turn it
-  into a distributed equivalent that preserves the sequential semantics
-  with reasonable performance.  Target applications include conventional
-  db applications but also ones that are replicated by definition
-  (e.g. blockchain or collaborative text editors).
+- Also working on region-based memory management for stream processing systems
+  (e.g. Naiad or Dryad).
+- Grand challenge: can we automatically derive the replication semantics of
+  sequential applications?  Develop it locally on a database and then (guided
+  by invariants, test cases, traces, user input) to turn it into a distributed
+  equivalent that preserves the sequential semantics with reasonable
+  performance.  Target applications include conventional db applications but
+  also ones that are replicated by definition (e.g. blockchain or collaborative
+  text editors).
+
+### KC Sivaramakrishnan
+
+- Programming languages for weakly consistent stores (not just databases, but
+  also multicore shared memory systems).
+- Generally interested in PL for (concurrent / parallel / distributed).  Aiming
+  to make systems programming more boring (from a bug occurrence perspective!).
+- Working on upstreaming multicore OCaml and also hacking on Irmin to look at
+  PL approaches to the systems problems around distributed data structures.
+- Quelea: a Haskell DSL that represents replicated datatypes as a Haskell
+  program, and uses Burkhardt's POPL14 formalism for describing
+  application-level guarantees.  Encoded as a contract language the programmer
+  writes to express application-level contracts and then map them down to the
+  backend store (in this case, Cassandra).  One drawback is that the contract
+  author still needs to think about concurrency.
+- Instead talking about low-level relations, can we get to application-level
+  specifications (uniqueness, foreign keys, integrity constraints). Implemented
+  this in Q9 with Gowtham and Suresh.
+- _Challenge:_ real world weakly consistent systems tolerate errors pretty well
+  -- verification systems do not take this into account.  How do we bridge this
+  gap so that we can verify real systems that have some error tolerance built
+  into them, but still use nice automated verification.  Probabilistic
+  verification is one possible route out (PLDI 19 - "Scalable Verification of
+  Probablistic Networks" or "Bayonet: probablistic inference for networks" in
+  PLDI 18).
+- Scalable replicated data types: CRDTs are a systems-level abstraction and not
+  composable.  Can we take run of the mill polymorphic algebraic data types and
+  then make them composable?  Can do so with a merge function that takes the
+  lowest-common ancestor and two versions and returns a merged structures.
+  This leads to nice relational properties and lets us inductively reason about
+  multiple data structures. The verification only involves sequential
+  datastructures (project is called Quark).  LCA maintainance places strong
+  expectations on the underlying store, but Git is terrible for this for a
+  large number of objects.  Need to figure out what a good network protocol for
+  this might be (using a set difference).
+- What might a distributed backend for Irmin look like?  AntidoteDB might be
+  the right candidate! No need for strong consistency, good write throughput,
+  manages a large numbers of objects, supports mutations. IPFS fits the bill on
+  paper, but is rather slow per node.
+- Memory models: an unambiguous specifiction of program outcomes.  Its more
+  than just thread interleavings.  Needs to be not too weak (good for
+  programmers), not too strong (good for hardware), must admit optimisations
+  (good for compilers) and mathematically rigorous (good for verification).
