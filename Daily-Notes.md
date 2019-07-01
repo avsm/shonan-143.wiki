@@ -372,3 +372,13 @@ Dynamic schedule, beginning with introduction talks.
 # Stack Squashing Working Group
 
 Diagrams about kernel components can be found in https://en.wikipedia.org/wiki/Linux_kernel
+
+Here's the initial system stack we drew together:
+
+ * ![Initial system stack diagram](https://www.evernote.com/shard/s95/sh/f19f39de-96e6-4dcb-a184-caa6b41e2690/ecd965a00518d18b/res/afeecda3-ce51-483a-8b5b-3150943d5f88/Attempt%20at%20drawing%20the%20system%20stack%20by%20Anil.jpg)
+
+And then here's the picture after we added some applications that motivate stack squashing and some other notes:
+
+![Enriched stack squashing wall](https://www.evernote.com/shard/s95/sh/9c548373-de02-4161-ac1a-76c7c59d0801/9bd828b884778bc8/res/b83fcda0-53ca-49e9-aa68-35a903260850/Stack%20squashing%20v%202.png)
+
+(TODO: `rrnewton` can replace above Evernote links by pushing images into wiki repo when direct push access is granted...)
