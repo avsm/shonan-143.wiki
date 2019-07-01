@@ -135,3 +135,40 @@ Dynamic schedule, beginning with introduction talks.
   of finding the right high level abstraction.
 - Now excited by domain-specific solvers for distributed consistency, presented
   a SNAPL talk about this recently.
+
+### Suresh Jagannathan
+
+- Systems that have many sources of data, and can pump out data at different
+  rates.  In this diverse environment, how can we practically apply
+  verification tools?
+- Worked on MLton previously -- another approach to squash the software stack
+  via whole-program compilation. Now we have even more tools to tackle this
+  problem.
+- Reasoning about consistency: lots of domain-specific implementations over the
+  years (Quelea, Q9, Acidifier, Craftsman, Quark). Deal with properties such as
+  convergence, serializability, recency and user-level invariants.
+- Tries to parameterise the assumptions (e.g. characteristics of the storage
+  systems, the form of provided specifications, the programming model, and
+  application-level guarantees/assertiosn) so that the reasoning systems dont
+  have to be rewritten whenever one of them changes (which happens frequently
+  in modern systems).
+- Program+specifications that can be elaborated into verification conditions
+  that go well beyond what's possible with just static type systems.  Often
+  handed off to a solver like Z3.
+- Also applying it to machine learning: how do we know that (e.g.) a
+  self-driving car algorithms are doing the right thing. How do we even specify
+  what "right" means?  Working on converting machine-learning preconditions to
+  apply to practical systems, by only requiring the programmer to supply
+  post-conditions on the model (e.g. car must not crash) and then the system
+  will infer and enforce all the internal preconditions to satisfy it.
+- Building large scale dataflow graphs that can work on reconfigurable hardware
+  and checking that the transformations are sensible with respect to the goals
+  of the developer down to what the application provides.
+- Challenges for this meeting: scalable whole-system verification and
+  compositional reasoning, what synthesis methods can we use for
+  correct-by-construction systems (as opposed to post-facto determination of
+  correctness).  Are these transformed systems correct and semantically
+  equivalent? Can we go beyond functional correctness to other properties such
+  as liveness?  We need to build systems that move beyond individual procedures
+  and up to verifying entire protocols automatically -- current techniques _do
+  not_ automatically scale up.
