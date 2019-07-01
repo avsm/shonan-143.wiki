@@ -65,4 +65,9 @@ Dynamic schedule, beginning with introduction talks.
   guarantees expansion), match types (computing new types), macros (generating
   metaprogramming with quotes/splices), multi-stage programming (runtime code
   generation), and analytical metaprogramming with TASTy-Reflect.
+- Looking for inspiration for data-intensive problems with principled
+  code generation. Inspiration for type-level meta-programming case studies
+  (such as Yallop's Staging Generic Programming), how to work with
+  heterogenous hardware (GPU-main memory transitions).
+
 
