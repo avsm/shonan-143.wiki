@@ -285,3 +285,34 @@ Dynamic schedule, beginning with introduction talks.
   talk about design, we often forget people in the language design that we do.
   We solve what we think is intuitive, but that's only intuitive to us or
   people like us.
+
+### Yukiyoshi Kameyama
+
+- Works on metaprogrmming and its application, and functional programming and
+  type theory, control theory and continuations.
+- Also researches program generation with type-safe and scope-safe program
+  generation, and offshoring from OCaml to C and LLVM.
+- Language integrated queries to convert normal language code into SQL queries
+  using program generation.  The problem is that the PL abstraction power is
+  too strong for LIQ.  PL allow arbitrary nesting of control and data
+  structures. Other SQL constructs are hard to treat in this framework, such as
+  ORDER-BY and LIMIT or GROUP-BY.
+- Borrow Cheney's approach (Generate and Transform/Normalise) and use typed
+  multi-stage programming. "Grouping as an effect"
+
+### Peter Braam
+
+- Started at a physicist working on string theory and then moved over to
+  computing and distributed systems.  Built Lustre and then went back to
+  academia and got involved with a large radio telescope project (SKA at
+  Cambridge).
+- Got involved in file systems in Linux quite early. Distributed filesystems
+  such as Coda and also local filesystem such as ext3/ext4. Built Lustre due to
+  a DoE contract, and it became the most widely used storage systems on very
+  large HPC systems. Companies such as Netflix (in the 2000s) and Uber (today),
+  by Fujitsu (K-systems) and even offered by Amazon as a cloud service.
+- Telescope basically run imaging pipelines very similar to normal photo
+  services, but the data layout is radically different (e.g. most photos are
+  black and so highly sparse).
+- Challenge: Program + Data + Hardware -- to what degree can they be held
+  separate, and how can they be combined? 
