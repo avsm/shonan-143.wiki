@@ -95,4 +95,27 @@ Dynamic schedule, beginning with introduction talks.
 - Interested in deterministic programming as an essential component of
   any large scale data intensive system.
 
-  
+### Annette Bieniusa
+
+- At TU Kaiserslautern, previously at Inria and Freiburg, working on
+  shared-state in high-scalable distributed systems -- e.g. CRDTs or
+  distributed STM.  Is developing correct applications on weakly-consistent
+  data stores, and also a framework for offline functionality in mobile apps.
+- AntidoteDB: a geo-replicated data store with low latency and high
+  availability. Uses CRDTs as its data model, with transactional causal+
+  consistency.  Has datacentre master-to-master since every DC stores full
+  copies of transaction log.  CRDTs prevent write-write conflicts using
+  predefined conflict resolution strategies.
+- Lots of projects around it: Repliss (specification and verification and
+  testing of AntidoteDB apps via data invariants and invariants over the
+  history of invocations). AcGreGate (access control models for highly
+  available data stores) and semantics for protection relations.  Client side
+  replication by extending consistency guarantees to the edge (e.g. browsers).
+- Its hard to replicate logs for object stores -- need efficient snapshot
+  constructions and safe garbage collection across nodes.  Objects that have
+  inherently growing state such as sets are difficult.
+- Interesting in programming models for distributed computing: "just-right
+  consistency" for shared-memory abstractions (synchronisation patterns for
+  invariant preservation and verificaiton of them).  Also working on
+  flow-oriented programming for streaming and type-safe microservice
+  composition.
