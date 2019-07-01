@@ -1,6 +1,8 @@
 A scratch space for collaborative notes about the day's activity at Shonan.
 
-# Day 1
+# Day 1 (1st July 2019)
+
+Dynamic schedule, beginning with introduction talks.
 
 ## Introductions
 
@@ -14,6 +16,8 @@ A scratch space for collaborative notes about the day's activity at Shonan.
 - What can we effectively apply code generation to?
 
 ### Anil Madhavapeddy
+
+- Didn't take notes on myself!
 
 ### Ryan Newton
 
@@ -43,3 +47,22 @@ A scratch space for collaborative notes about the day's activity at Shonan.
   existing verification systems.
 - How can we combine the high level work here with unikernels and other
   low level systems techniques?
+
+### Aggelos Biboudis
+
+- Works on compiler engineering and has a research focus on metaprogramming,
+  currently at EPFL working on Scala 3.
+- Streaming APIs: started to benchmark new Java 8 features and how they
+  compared with other language implementations.  Realised just how many
+  different approaches exist for different streaming APIs of different
+  languages.
+- Staging stream fusion: the library would generate code so that the final code
+  is the result of evaluating the streaming and not having any heap allocation
+  or other expensive runtime operations in the output.
+- At EPFL started working on the new macro system in Scala to support the
+  unification of multi-stage programming and macros in practise.
+- Scala 3: now with inlining (not simple C++ inlining, is a directive that
+  guarantees expansion), match types (computing new types), macros (generating
+  metaprogramming with quotes/splices), multi-stage programming (runtime code
+  generation), and analytical metaprogramming with TASTy-Reflect.
+
