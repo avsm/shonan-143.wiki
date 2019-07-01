@@ -120,7 +120,7 @@ Dynamic schedule, beginning with introduction talks.
   flow-oriented programming for streaming and type-safe microservice
   composition.
 
-### Lindsey Kuper
+### Lindsey Kuper
 
 - At UC Santa Cruz, working on language-based approaches to building parallel
   and distributed systems that are correct and efficient.
