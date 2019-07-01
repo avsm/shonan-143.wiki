@@ -280,4 +280,8 @@ Dynamic schedule, beginning with introduction talks.
   tracking properties for consistency (monotonicity), and improving distributed
   actor runtimes (deterministic replay, tracing and equivalent fault
   injection).
-
+- Challenges: do we really need new languages? Why not use existing tricks from
+  the world of PL/static analyis to manage our existing languages?  Although we
+  talk about design, we often forget people in the language design that we do.
+  We solve what we think is intuitive, but that's only intuitive to us or
+  people like us.
