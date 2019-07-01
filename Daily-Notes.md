@@ -315,4 +315,36 @@ Dynamic schedule, beginning with introduction talks.
   services, but the data layout is radically different (e.g. most photos are
   black and so highly sparse).
 - Challenge: Program + Data + Hardware -- to what degree can they be held
-  separate, and how can they be combined? 
+  separate, and how can they be combined?
+
+### Wilmer Ricciotti
+
+- Working on "Skye: a language bridging the theory and practice of data
+  provenance". Did PhD in Bologna on the implementation of interactive theorem
+  provers. Background in type theory and the mechanisation and verification of
+  programming languages.
+- Started working on language-integrated provenance and how to derive
+  provenance for functional languages and the related field of slicing based on
+  the tracing semantics of programs.
+- Curated scientific data: typically multi-tier web applications with SQL or
+  RDF data models. Provenance is ad-hoc code or via modified DB engines.
+- Need a new programming language for data curation that works across tiers and
+  can bridge computational islands implemented in different languages.  Provide
+  _dialogs_ and _translations_ and implement provenance tracking as a special
+  (endomorphic) function.
+- Skye uses language-integrated queries, NRC-style normalisation (using Links
+  as the basis for this).  Links lacks extensibility, so trying to add these as
+  libraries. Using execution traces as a general form of provenance and
+  type-directed generic programming (`Typerec` and `typecase`). Uses
+  heterogeneous metaprogramming to compose several dialects in the same binary.
+  Has mechanised semantics (using nullSQL) with the goal of adding provenance
+  information to the semantics over the next few months.
+- LinksT extends Links with traces (Lit/Op/Cell/If/For) and conversion of
+  queries to self-traces.
+- In a standard setup, you send a query to a database which responds with a
+  result. In a provenance setup, start with a query-trace to the database which
+  responds with a large traced result.  Apply trace analysis to this and the
+  result and provenace are result. But this requires a lot of intermediate
+  information.  Skye does automatic prining of irrelevant trace information and
+  does not require large intermediate results (all computation is efficiently
+  performed within the database itself)
