@@ -70,4 +70,29 @@ Dynamic schedule, beginning with introduction talks.
   (such as Yallop's Staging Generic Programming), how to work with
   heterogenous hardware (GPU-main memory transitions).
 
+### Christopher Meiklejohn
 
+- PhD student in CMU (3rd year), came from industry after 15 years to apply his
+  views on what's hard about building distributed systems.
+- Worked at Basho (Riak: Dynamo clone, first "popular" CRDTs and
+  geo-replication).  Learnt runtime support for geo-distribution is very hard
+  and difficult failure scenarios.  Then at Machine Zone on chain replication
+  (very difficult to build with existing components).  Then at Mesosphere
+  (Lashup).
+- Scalable transport layer for actor-based programming (ATC 19) and can
+  parallelise network communication to avoid head-of-line blocking.  Can alter
+  comms topology at runtime and used as the basis for a very high performance
+  CRDT system.
+- Filibuster is a fault-injection framework <...>
+- Reactive Machine: programming system for composing cloud services reliably.
+  Compose activities across APIs with at-least-once guarantees. Supports
+  stateful entities and locks during orchestrations. One example used
+  was Uber who can double-allocate drivers since they want to stay eventually
+  consistent in their data model.  Compiles to deterministic state machine
+  that is replayable and durable. Targeted to Ambrosia or Azure.  Has been
+  productised in "Azure Durable Functions v2.0" by Sebastian Burkhardt
+  after his internship with Azure team.
+- Interested in deterministic programming as an essential component of
+  any large scale data intensive system.
+
+  
