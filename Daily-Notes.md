@@ -253,3 +253,31 @@ Dynamic schedule, beginning with introduction talks.
 - Is there an equivalent of a DRF-SC theorem for weakly consistent distributed
   stores? *Lindsey points to a paper that answers this -- fastest challenge
   solution record?*
+
+### Heather Miller
+
+- Making it easier to piece together distributed systems. Started doing this at
+  EPFL and then founded and directed the Scala Center.  Changed her opinion
+  about how to conduct PL research after seeing how big companies used Scala.
+  Now a PhD at the intersection of programming languages and data-centric
+  distributed systems.  Feedback loop with big industrial users to establish
+  context and problem domains.
+- Trend is the shift towards in-memory distributed computing and the
+  availability of large-scale data centres.  Apache Spark appeared and made
+  systems much more interactive, and Scala made the system much more
+  expressive.
+- Everyone is becoming a distributed programmer now, and so the process of
+  programming is much more complex for everyday tasks.  Aspects of distribution
+  cannot be hidden, low-level complexities of scheduling distribution move up
+  the stack, and developers must be prepared to debug issues at the level of
+  the runtime.
+- Seeks to improve 3 concerns central to distributed programming: latency,
+  reliability (from a distribution perspective) and customisability.  Worked on
+  pickling (serialisation), spores (distributed closures), FP programming
+  models (generalising Spark and MapReduce), and implementing futures and
+  promises.
+- Working on: typing configurations of microservices, typing systems for
+  tracking properties for consistency (monotonicity), and improving distributed
+  actor runtimes (deterministic replay, tracing and equivalent fault
+  injection).
+
