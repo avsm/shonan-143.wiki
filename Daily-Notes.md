@@ -259,28 +259,32 @@ Dynamic schedule, beginning with introduction talks.
 - Making it easier to piece together distributed systems. Started doing this at
   EPFL and then founded and directed the Scala Center.  Changed her opinion
   about how to conduct PL research after seeing how big companies used Scala.
-  Now a PhD at the intersection of programming languages and data-centric
+  PhD at the intersection of programming languages and data-centric
   distributed systems.  Feedback loop with big industrial users to establish
   context and problem domains.
-- Trend is the shift towards in-memory distributed computing and the
-  availability of large-scale data centres.  Apache Spark appeared and made
+- PhD at the time when trend is the shift towards in-memory distributed computing and the
+  availability of low-cost memory in data centres.  Apache Spark appeared and made
   systems much more interactive, and Scala made the system much more
-  expressive.
-- Everyone is becoming a distributed programmer now, and so the process of
-  programming is much more complex for everyday tasks.  Aspects of distribution
-  cannot be hidden, low-level complexities of scheduling distribution move up
-  the stack, and developers must be prepared to debug issues at the level of
-  the runtime.
-- Seeks to improve 3 concerns central to distributed programming: latency,
-  reliability (from a distribution perspective) and customisability.  Worked on
-  pickling (serialisation), spores (distributed closures), FP programming
-  models (generalising Spark and MapReduce), and implementing futures and
-  promises.
-- Working on: typing configurations of microservices, typing systems for
+  expressive. Worked at the level between Spark and Scala during this time, trying to 
+  solve issues at the level of the PL and runtime.
+- Everyone is becoming a distributed programmer now (Spark can easily be used from
+  notebooks by people with no programming experience). And yet, issues related to
+  distribution and even code generation trickle up to these novice users.
+  Aspects of distribution cannot be hidden, low-level complexities of scheduling 
+  distribution move up the stack, and developers must be prepared to debug issues 
+  at the level of the runtime.
+- Projects generally seek to improve 3 concerns central to distributed programming: latency,
+  reliability (from a distribution perspective) and customisability.
+- Worked on generating efficient pickling (serialisation), spores (distributed closures), 
+  FP programming models (generalising Spark and MapReduce), and implementing futures and
+  promises. This was all tightly integrated with the development of the metaprogramming
+  system in Scala. For example, the pickling project was the development of static type class
+  derivation.
+- Currently working on: typing configurations of microservices, type systems for
   tracking properties for consistency (monotonicity), and improving distributed
   actor runtimes (deterministic replay, tracing and equivalent fault
   injection).
-- Challenges: do we really need new languages? Why not use existing tricks from
+- Questions: do we really need new languages? Why not use existing tricks from
   the world of PL/static analyis to manage our existing languages?  Although we
   talk about design, we often forget people in the language design that we do.
   We solve what we think is intuitive, but that's only intuitive to us or
