@@ -119,3 +119,19 @@ Dynamic schedule, beginning with introduction talks.
   invariant preservation and verificaiton of them).  Also working on
   flow-oriented programming for streaming and type-safe microservice
   composition.
+
+### Lindsey Kuper
+
+- At UC Santa Cruz, working on language-based approaches to building parallel
+  and distributed systems that are correct and efficient.
+- Went from "databased are cool!" to "PL!" and then moved onto wider
+  distributed systems usage from people who were interested in her PhD results.
+  Thought of her PhD as PL though!
+- Lattice-based data structures for deterministic programming and then
+  non-invasive DSLs for productive parallelism.  Write portions of Julia code
+  in a subset of Julia that compiles to fast parallel code.  Looking for the
+  _right_ high-level abstractions to enable efficient computation.  Also
+  been working on SMT-based verification for neural networks -- another example
+  of finding the right high level abstraction.
+- Now excited by domain-specific solvers for distributed consistency, presented
+  a SNAPL talk about this recently.
