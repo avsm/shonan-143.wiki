@@ -172,3 +172,34 @@ Dynamic schedule, beginning with introduction talks.
   as liveness?  We need to build systems that move beyond individual procedures
   and up to verifying entire protocols automatically -- current techniques _do
   not_ automatically scale up.
+
+### Gowtham Kaki
+
+- Just submitted his PhD thesis to the committee -- two members are present at
+  Shonan!
+- Databases are really ACID in reality -- a study in HotOS 13 showed that 9 out
+  of 18 COTS databases are fully ACID.
+- Bridging the gap between specifications (rely-guarantee logic to Hoare
+  logic).  Built a system called Acidifer to introduce minimal guarantees to
+  ensure ACID in a program. Uses OCaml frontend to synthesise code.
+- Next step is to build a bounded verification tool (Q9) that does symbolic
+  execution over execution traces.  Provides a counter-example when a violating
+  trace is observed.  _Demo of Q9 running a browser!_
+- Bound is not the length of the program, but the amount of concurrency.
+- Took standard benchmarks and found the minimal consistency level
+  automatically to ensure its ACID.
+- Verifies systems up to a certain amount of concurrent operations. Aim is to
+  make this bound high enough such that there will not be a significant
+  performance drop _vs_ running unverified system.
+- Also working on mergeable data structures that are "democratised" so that
+  they are as simpe to define as normal ADTs are.  Derive a replication
+  semantics from the type definition and the programmer-supplied invariants.
+- Also working on region-based memory management for stream processing
+  systems (e.g. Naiad or Dryad).
+- Grand challenge: can we automatically derive the replication semantics
+  of sequential applications?  Develop it locally on a database and then
+  (guided by invariants, test cases, traces, user input) to turn it
+  into a distributed equivalent that preserves the sequential semantics
+  with reasonable performance.  Target applications include conventional
+  db applications but also ones that are replicated by definition
+  (e.g. blockchain or collaborative text editors).
