@@ -367,3 +367,8 @@ Dynamic schedule, beginning with introduction talks.
   proposed in the literate in recent SIGMOD/VLDB/SOSP.  Implemented all of
   them to analyse which approach is better!  Performance varies depending on
   the percentage balance of reads _vs_ writes.
+
+
+# Stack Smashing Working Group
+
+Diagrams about kernel components can be found in https://en.wikipedia.org/wiki/Linux_kernel
