@@ -208,7 +208,7 @@ Dynamic schedule, beginning with introduction talks.
   also ones that are replicated by definition (e.g. blockchain or collaborative
   text editors).
 
-### KC Sivaramakrishnan
+### KC Sivaramakrishnan
 
 - Programming languages for weakly consistent stores (not just databases, but
   also multicore shared memory systems).
