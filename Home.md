@@ -10,6 +10,7 @@ final report once the meeting has concluded.
 
 - [[Local Arrangements]]
 - [[Schedule]]
+- [[Daily Notes]]
 
 ## Abstract
 
