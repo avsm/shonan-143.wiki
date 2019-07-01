@@ -348,3 +348,18 @@ Dynamic schedule, beginning with introduction talks.
   information.  Skye does automatic prining of irrelevant trace information and
   does not require large intermediate results (all computation is efficiently
   performed within the database itself)
+
+### Hideyuki Kawashima
+
+- Works in centre for computational science, now an associate professor in Keio
+  University.  Subaru Telescope (4km high) based in Hawaii and can image
+  other galaxies using 100s of CCDs.  Generates 300GB of data per day which
+  is processed and then stored in a distributed filesystem. Challenge is how
+  to scale transactions to the metadata server which becomes a bottleneck.
+- Looking at the breakdown of workload in the server, about 10% is spent on
+  logging.  Proposed P-WAL to speed this up, using isolated buffers instead of
+  shared buffers and this helps with logging.
+- The remaining overhead is ~20 in parallel control. There are many solutions
+  proposed in the literate in recent SIGMOD/VLDB/SOSP.  Implemented all of
+  them to analyse which approach is better!  Performance varies depending on
+  the percentage balance of reads _vs_ writes.
