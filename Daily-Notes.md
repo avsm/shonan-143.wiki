@@ -128,7 +128,7 @@ Dynamic schedule, beginning with introduction talks.
 
 - At UC Santa Cruz, working on language-based approaches to building parallel
   and distributed systems that are correct and efficient.
-- Went from "databased are cool!" to "PL!" and then moved onto wider
+- Went from "databases are cool!" to "PL!" and then moved onto wider
   distributed systems usage from people who were interested in her PhD results.
   Thought of her PhD as PL though!
 - Lattice-based data structures for deterministic programming and then
