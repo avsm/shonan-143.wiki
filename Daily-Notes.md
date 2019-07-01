@@ -27,3 +27,19 @@ A scratch space for collaborative notes about the day's activity at Shonan.
   _directly_ on the fully serialised heap.
 - Also working on reproducible containers (cloudseal.io) which is important
   to data processing in order to provide machine independence.
+
+### Tiark Rompf
+
+- Started working on Scala, and key idea is the ease of language extensions.
+- Comes with a cost: performance. Lots of people started shifting away since
+  abstractions didn't come for free.
+- How far can we push squashing the stack?  Can we have an end-to-end native
+  data path based around metaprogramming so that there is no perf cost?
+- Initial results with Relational+ML are extremely good. 
+- Flare/Lantern are two systems that connect back-propagation with delimcc
+  and fit very well with metaprogramming ideas.
+- Combining metaprogramming techniques with verification -- connecting code
+  with invariants and generating code with annotations that can be used by
+  existing verification systems.
+- How can we combine the high level work here with unikernels and other
+  low level systems techniques?
