@@ -11,3 +11,4 @@ A scratch space for collaborative notes about the day's activity at Shonan.
 - Metcast - a practical use of some of these techniques to build a meteorological dissemination system
 - Developed since 1999, people on-call to keep it operational
 - Complicated high performance stream processing (windowing, multiple producer/consumer) with big and frequently updated data
+- What can we effectively apply code generation to?
