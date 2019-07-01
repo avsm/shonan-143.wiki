@@ -2,9 +2,9 @@ A scratch space for collaborative notes about the day's activity at Shonan.
 
 # Day 1
 
-## Introductions
+## Introductions
 
-### Oleg Kiselyov
+### Oleg Kiselyov
 
 - Generating code for HPC kernels (A Shonan Challenge)
 - Language Integrated Query integration, how to integrate and optimise generated queries and output standard SQL
