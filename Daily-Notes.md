@@ -250,3 +250,6 @@ Dynamic schedule, beginning with introduction talks.
   than just thread interleavings.  Needs to be not too weak (good for
   programmers), not too strong (good for hardware), must admit optimisations
   (good for compilers) and mathematically rigorous (good for verification).
+- Is there an equivalent of a DRF-SC theorem for weakly consistent distributed
+  stores? *Lindsey points to a paper that answers this -- fastest challenge
+  solution record?*
