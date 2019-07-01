@@ -321,7 +321,7 @@ Dynamic schedule, beginning with introduction talks.
 - Challenge: Program + Data + Hardware -- to what degree can they be held
   separate, and how can they be combined?
 
-### Wilmer Ricciotti
+### Wilmer Ricciotti
 
 - Working on "Skye: a language bridging the theory and practice of data
   provenance". Did PhD in Bologna on the implementation of interactive theorem
@@ -369,6 +369,6 @@ Dynamic schedule, beginning with introduction talks.
   the percentage balance of reads _vs_ writes.
 
 
-# Stack Smashing Working Group
+# Stack Squashing Working Group
 
 Diagrams about kernel components can be found in https://en.wikipedia.org/wiki/Linux_kernel
