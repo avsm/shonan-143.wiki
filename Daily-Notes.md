@@ -382,3 +382,65 @@ And then here's the picture after we added some applications that motivate stack
 ![Enriched stack squashing wall](https://www.evernote.com/shard/s95/sh/9c548373-de02-4161-ac1a-76c7c59d0801/9bd828b884778bc8/res/b83fcda0-53ca-49e9-aa68-35a903260850/Stack%20squashing%20v%202.png)
 
 (TODO: `rrnewton` can replace above Evernote links by pushing images into wiki repo when direct push access is granted...)
+
+# Day 2 (2nd July 2019)
+
+## Squashing WG show and tell
+
+(TODO notes -- `avsm` was presenting)
+
+Talked about wasm WASI. Discussion points:
+- one WASI API or modules?
+- app-specific scheduling?
+- CDN usecase with Fastly, what else?
+- incremental machine learning?  how is it tied to wasi?
+
+## Peter Braam
+
+SKA radio telescope to tackle astronomical problems, due for launch in 2027 or
+so.  Is a cluster of telescopes in South Africa and Perth with beamformed
+antennas forming an interferometer. Around 1 TB/sec input of so-called
+visibility data.
+
+Why FPGA and not ASIC? Not enough volume for custom ASICs.  Also need
+techniques for new things such as using signatures of rough paths, and so need
+the ability to upgrade FPGA.
+
+Processing is complex since it is not as simple as just dealing with a flat
+plane.  Sky is a sphere, earth rotates and atmosphere distorts, so there is a
+lot of non-linear processing.
+
+The imaging pipeline is complex; needs to iterate until converging about 10
+times, compare with an already known model of the syk and then subtract
+everything known before using what is left.  Steps include standard things like
+fourier transforms and convolutions, and then unusual things such as image
+cleanup to remove temporary obstructions and so on.
+
+Two data types: irregular spare uvw grid of baselines and data read
+continuously at 10TB/sec. Need a lot of RAM to process. System engineers at SKA
+prefer to stick to known computer science to reduce project risk.  Published a
+document called the parametric model, which requires 100 PF/sec but requires
+200 PB/sec across memory to CPU.
+
+Many small variations in the fourier transforms used. Some aligned, some not.
+The two supercomputers are different specs due to differences in the parametric
+model.
+
+The processing pipeline needs to be generic to any processing framework and
+defer the pipeline execution framework selection for later.  The SKA team
+mandated that everything is written in Python since they found that other DSLs
+were too complicated to modify.
+
+From maths to physics to algorithsm: the mathematical abstractions become
+complex formulas and matrix-related code. Need systematic transformations here.
+
+Many OSS projects looked promising but lacked essential features for the SKA
+pipeline. Evaluated things like Halide, Legion, Parsec, Swift/T, Cloud Haskell,
+MPI, DASK, Spark.  Had about 50 high level requirements (e.g. "the system
+should be able to schedule and maximise memory usage to avoid underuse or
+overload"). Although many of the requirements were promised, most fell over
+when faced with a scaling problem (e.g. how to multiply two matrices larger
+than available memory).  See braam.io for the collection of documentation about
+this evaluation.
+
+
