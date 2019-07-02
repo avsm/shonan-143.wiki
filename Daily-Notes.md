@@ -464,3 +464,7 @@ large dataset.
 If a computation is too large to fit into addressable memory. Cache hierachies
 cannot be hidden away from HPC code, and not be hidden away from the GC runtime
 or else performance suffers badly.
+
+Discussion: can we build smaller versions of the problem spaces to run
+at research scale?  Several of the frameworks didn't have the same results when
+run distributed.
