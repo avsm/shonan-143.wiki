@@ -395,7 +395,7 @@ Talked about wasm WASI. Discussion points:
 - CDN usecase with Fastly, what else?
 - incremental machine learning?  how is it tied to wasi?
 
-## Peter Braam
+## Peter Braam
 
 SKA radio telescope to tackle astronomical problems, due for launch in 2027 or
 so.  Is a cluster of telescopes in South Africa and Perth with beamformed
