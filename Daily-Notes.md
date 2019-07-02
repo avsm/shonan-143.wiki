@@ -468,3 +468,51 @@ or else performance suffers badly.
 Discussion: can we build smaller versions of the problem spaces to run
 at research scale?  Several of the frameworks didn't have the same results when
 run distributed.
+
+## Ryan Newton
+
+- Gibbon Project: specialise and monomorphize with whole program optimisation.
+  Data needs to be flat, dense and application specific.  There is no memory
+  model needed since the subset is pure and linear, and has first class arenas.
+  No evaluation order as it uses Liquid Haskell for termination checking.
+  There is bounded parallelism, and it is a non-invasive DSL since it is a
+  subset of Haskell.
+
+- Compact, isolated heap regions (ICFP 2015) take a disparate heap and turn it
+  into a distinct address space where objects are contiguous and phased into a
+  single shared region.  Saves on GC scanning, merged into GHC 8.2 and used by
+  projects such as HaXL in Facebook.  But it also gives data representation
+  savings since they can be used to directly access heap data using mmap
+  without serialisation.  There can be pointers within the heap; the system
+  tries to map them into the same address space in the other heap or does an
+  O(n) fixup if it cant.
+
+- The new work gets rid of the pointers within the compact region for even more
+  density.
+
+- A dense preorder representation might squash by getting rid of pointers.  A
+  microbenchmark on traversing a tree showed that the packed representation is
+  a significant improvement over OCaml/Rust/Haskell/GCC.  Now how do we compute
+  over the packed data?
+
+- Gibbon is a prototype compiler and runtime that runs an accelerated subset of
+  Haskell, using Liquid Haskell separately (for now) to verify termination.
+  Gibbon will generate code that operates directly over code without ever
+  deserialising it.
+
+- Eval: since this is about performance, lets look at how it works _vs_
+  Capnproto and Haskell Compact Normal Form.  *Heather Miller:* [Tungsten
+  project](https://databricks.com/glossary/tungsten) from Spark is relevant;
+  also does similar things to avoid serialisation.
+
+- LoCal (Locatio Calculus) is a type safe language with data types. But the
+  types are annotated with symbolic locations, and data constructors take
+  location arguments. Each region is a serialised data structures, and
+  locations are positions inside regions. Locations are written to only once.
+
+- In the future, aiming to teach the Gibbon compiler about preexisting
+  formats to use existing datasets, as well as integrate with GHC.
+
+- QA: still working on adding mutation (in-place, without changing the
+  structure).  Q: Are there programmer controller regions? A: There are
+  first class arena interfaces. 
