@@ -557,4 +557,9 @@ run distributed.
   ways in which replicas can disagree to lead inconsistecy.  What is the minimum
   consistency based on your app requirements?
 
+- Consistency order is not expressible in first order logic, so Quelea had to
+  fix it up.  Consistency aware solvers for existing contract language are
+  a good starting point.  Want to get a framework for building high performance
+  domain-specific solvers. "Delite for domain-specific solvers"
+ 
 
