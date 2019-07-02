@@ -383,7 +383,7 @@ And then here's the picture after we added some applications that motivate stack
 
 (TODO: `rrnewton` can replace above Evernote links by pushing images into wiki repo when direct push access is granted...)
 
-# Day 2 (2nd July 2019)
+# Day 2 (2nd July 2019)
 
 ## Squashing WG show and tell
 
@@ -395,7 +395,7 @@ Talked about wasm WASI. Discussion points:
 - CDN usecase with Fastly, what else?
 - incremental machine learning?  how is it tied to wasi?
 
-## Peter Braam
+## Peter Braam
 
 SKA radio telescope to tackle astronomical problems, due for launch in 2027 or
 so.  Is a cluster of telescopes in South Africa and Perth with beamformed
