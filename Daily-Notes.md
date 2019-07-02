@@ -443,4 +443,24 @@ when faced with a scaling problem (e.g. how to multiply two matrices larger
 than available memory).  See braam.io for the collection of documentation about
 this evaluation.
 
+Opportunities for array processing are abundant. New floating point formats
+(posithub.org) decouple range and precision and have significant data savings
+with higher precision calculations. Possible savings for 2x via lower bandwidth
+and memory and storage capacity for the SKA.  The data array that results need
+special accessors for the compressed representations, so `a[n]` in C cant work.
+Decompressing at 1TB/sec isn't easy either.
 
+Tensorflow is doing some useful framework evolution via MLIR. There is an
+opportunity for a re-use strategy for other array computations; for example HPC
+numerical linear algebra be implemented in TensorFlow and reduce duplication of
+implementation.
+
+There is also no real standard for scheduling jobs - there may be dozens
+running in SKA and they need to be harmonised. Processing for SKA requires up
+to 6 hours of ingest, which works out to 21,600 TB of data as the unit of data
+that must be ingested to work on.  This requires double buffering due to the
+large dataset.
+
+If a computation is too large to fit into addressable memory. Cache hierachies
+cannot be hidden away from HPC code, and not be hidden away from the GC runtime
+or else performance suffers badly.
