@@ -383,7 +383,7 @@ And then here's the picture after we added some applications that motivate stack
 
 (TODO: `rrnewton` can replace above Evernote links by pushing images into wiki repo when direct push access is granted...)
 
-# Day 2 (2nd July 2019)
+# Day 2 (2nd July 2019)
 
 ## Squashing WG show and tell
 
