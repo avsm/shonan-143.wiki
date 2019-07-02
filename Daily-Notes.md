@@ -521,18 +521,17 @@ run distributed.
 
 - Three way tradeoff between performance, productivity and generality.  This
   leads to a "two language" problem (e.g. Python or C), although some languages
-  (e.g. Julia) claim to solve the three way problem.  Sometimes its worth
+  (e.g. Julia) claim to solve the three way problem.  Sometimes it's worth
   trading for productivity and performance by giving up generality.  Going to
   talk about domain-specific solvers for verifying distributed consistency
   properties.
 
-- Goal is to reduce the storage requirements for an aircraft avoidance system
-  in order to fit onboard on an aircraft. Their implementation took a 1000x
-  less memory than the general solver.  But there are concerns about how to
-  verify these domain-specific systems when using neural networks to save
-  space.
+- Motivating example of a domain-specific solver: Reluplex for neural network verification.
+  Goal is to reduce the storage requirements for an aircraft avoidance system
+  in order to fit onboard on an aircraft. The neural-network-based implementation took a 1000x
+  less memory than the original implementation.  But is it correct?
 
-- Take a trained neural network, and every unit on the neural net becomes part
+- How Reluplex works: Take a trained neural network, and every unit on the neural net becomes part
   of a huge formula. Then use an SMT solver to determine whether the formula is
   satisfiable with respect to some theory (like linear real arithmetic).  An
   eager approach is to convert the whole SMT formula to SAT formula and then
@@ -543,12 +542,12 @@ run distributed.
   notes that error messages are also problematic if you go to an eager
   implementation.
 
-- Theory of Linear Real Arithmic, which lets us try multiple representations.
+- Theory of Linear Real Arithmetic, which lets us try multiple representations.
   With activation functions we can also learn complex non-linear functions.
   Unfortunately the LP solver cannot deal with disjunctions as it only takes
-  conjuctions of all its pieces.  This is bad for its solving efficiency, since
-  you need to drop to the LP solver.  Replaced solver by adding ToLA to the
-  solver code, and the result was 2x better thsn existing.  *KC:* is LP
+  conjunctions of all its pieces.  This is bad for its solving efficiency, since
+  you need to drop down to the underlying SAT solver.  Replaced LP solver by adding ReLU primitive to the
+  solver code, and the result was a solver that allowed verifying properties of networks 1-2 orders of magnitude better than previous tools.  *KC:* is LP
   decidable? A: Decidable but performance was slow (intractable)
 
 - How to apply this to distributed consistency? Long term aim is to democratise
