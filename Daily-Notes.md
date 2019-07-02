@@ -516,3 +516,45 @@ run distributed.
 - QA: still working on adding mutation (in-place, without changing the
   structure).  Q: Are there programmer controller regions? A: There are
   first class arena interfaces. 
+
+## Lindsey Kuper
+
+- Three way tradeoff between performance, productivity and generality.  This
+  leads to a "two language" problem (e.g. Python or C), although some languages
+  (e.g. Julia) claim to solve the three way problem.  Sometimes its worth
+  trading for productivity and performance by giving up generality.  Going to
+  talk about domain-specific solvers for verifying distributed consistency
+  properties.
+
+- Goal is to reduce the storage requirements for an aircraft avoidance system
+  in order to fit onboard on an aircraft. Their implementation took a 1000x
+  less memory than the general solver.  But there are concerns about how to
+  verify these domain-specific systems when using neural networks to save
+  space.
+
+- Take a trained neural network, and every unit on the neural net becomes part
+  of a huge formula. Then use an SMT solver to determine whether the formula is
+  satisfiable with respect to some theory (like linear real arithmetic).  An
+  eager approach is to convert the whole SMT formula to SAT formula and then
+  use a SAT solver. A lazy approach preserves the underlying structure of the
+  theory though, so we can have a top layer of theory solvers which are each
+  specific to a particular theory.  For example, addition is commutative you
+  can exploit that but its hard if you only have boolean formula.  *Oleg:*
+  notes that error messages are also problematic if you go to an eager
+  implementation.
+
+- Theory of Linear Real Arithmic, which lets us try multiple representations.
+  With activation functions we can also learn complex non-linear functions.
+  Unfortunately the LP solver cannot deal with disjunctions as it only takes
+  conjuctions of all its pieces.  This is bad for its solving efficiency, since
+  you need to drop to the LP solver.  Replaced solver by adding ToLA to the
+  solver code, and the result was 2x better thsn existing.  *KC:* is LP
+  decidable? A: Decidable but performance was slow (intractable)
+
+- How to apply this to distributed consistency? Long term aim is to democratise
+  the development of these solvers. Replication is the solution to many
+  distributed systems problems but also the cause of them!  There are many many
+  ways in which replicas can disagree to lead inconsistecy.  What is the minimum
+  consistency based on your app requirements?
+
+
