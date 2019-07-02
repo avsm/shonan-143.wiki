@@ -562,4 +562,40 @@ run distributed.
   a good starting point.  Want to get a framework for building high performance
   domain-specific solvers. "Delite for domain-specific solvers"
  
+## Gowtham Kaki
 
+- Some distributed data structures aren't commutative and hence not a CRDT.
+  However, we can still some get some useful convergence semantics despite this.
+  Start by capturing the effect of multiplication through the commutative
+  addition operation.  Can we program and reason about replicated data types
+  as an extension of their sequential counterparts?
+
+- Add a `merge` function to each data structure. Takes least-common ancestor
+  and two versions as argument and returns a merged version.  Three way merge
+  function makes them suitable for commutative distribution.  Does this
+  generalise?
+
+- Consider a polymorphic Queue with at-least once semantics.  Just replicating
+  queues with async transmission of operations results in errors (for example
+  pop might happen twice if two nodes pop simultaneously).
+  *Discussion about CRDTs and how they use vector clocks*.
+  Convergence is also not sufficient, but _intent_ must be preserved.
+
+- What is _intent preservation_? Need to formalise the intent of operations on
+  a data structure.  E.g. for a replicated queue, any element popped in either
+  v1 or v2 does not remain in v; and other similar rules.  Introduce
+  _relational specifications_ as the way to define relations to capture
+  membership and ordering (Rmem and Rob for membership and occurs-before).
+
+- *Discussion:* Is this use of relation useful? Oleg suggests its too heavyweight
+  for developers to use. Suresh points out that the relations are derived
+  automatically and can also drive theorem provers (not intended to be seen
+  by developers using the data strucfture).
+
+- The result is that compositionality is much easier to implement with
+  (for example) Pair.  The merge of a pair is the merge of the corresponding
+  constituents.
+
+- *Q Heather:* how is this relevant to Irmin? With these three way merges,
+  can add these merge functions to the data structure.  No optimality results
+  but the merge functions "just work" using this.
