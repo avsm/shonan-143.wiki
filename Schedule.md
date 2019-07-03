@@ -18,6 +18,11 @@ Given the small size of the meeting, we aim to structure the days to have talks 
 
 - See [Daily Notes Day 2](Daily-Notes#day-2-2nd-july-2019)
 
+## Day 3-
+
+- Half day due to excursion.
+- See [Daily Notes Day 3](Daily-Notes#day-3-2nd-july-2019)
+
 ## Tutorials
 
 - Anil Madhavapeddy: Unikernels and MirageOS
