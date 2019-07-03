@@ -383,6 +383,7 @@ And then here's the picture after we added some applications that motivate stack
 
 (TODO: `rrnewton` can replace above Evernote links by pushing images into wiki repo when direct push access is granted...)
 
+
 # Day 2 (2nd July 2019)
 
 ## Squashing WG show and tell
@@ -598,3 +599,18 @@ run distributed.
 - *Q Heather:* how is this relevant to Irmin? With these three way merges,
   can add these merge functions to the data structure.  No optimality results
   but the merge functions "just work" using this.
+
+
+# Day 3 (2nd July 2019)
+
+### Show and tell and between-session notes
+
+#### Stack Squashing
+
+There was a twitter thread [on OS "multicalls"](https://twitter.com/vegard_no/status/1146118626380079104?s=21), which is one thing we talked about in the "Stack Squashing" session.
+The thread cites [this paper](https://www.betriebssysteme.org/wp-content/uploads/2018/10/FGBS2018_paper_14.pdf) which discusses the increasing relevance of these ideas in light of Meltdown/Spectre. There's also a recent [blog post](https://blog.regehr.org/archives/1676) by John Regehr on related topics.
+
+#### Language-determined data representation
+
+#### Application Drivers
+
