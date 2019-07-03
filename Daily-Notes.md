@@ -526,29 +526,32 @@ run distributed.
   talk about domain-specific solvers for verifying distributed consistency
   properties.
 
-- Motivating example of a domain-specific solver: Reluplex for neural network verification.
-  Goal is to reduce the storage requirements for an aircraft avoidance system
-  in order to fit onboard on an aircraft. The neural-network-based implementation took a 1000x
-  less memory than the original implementation.  But is it correct?
+- Motivating example of a domain-specific solver: Reluplex for neural network
+  verification.  Goal is to reduce the storage requirements for an aircraft
+  avoidance system in order to fit onboard on an aircraft. The
+  neural-network-based implementation took a 1000x less memory than the
+  original implementation.  But is it correct?
 
-- How Reluplex works: Take a trained neural network, and every unit on the neural net becomes part
-  of a huge formula. Then use an SMT solver to determine whether the formula is
-  satisfiable with respect to some theory (like linear real arithmetic).  An
-  eager approach is to convert the whole SMT formula to SAT formula and then
-  use a SAT solver. A lazy approach preserves the underlying structure of the
-  theory though, so we can have a top layer of theory solvers which are each
-  specific to a particular theory.  For example, addition is commutative you
-  can exploit that but its hard if you only have boolean formula.  *Oleg:*
-  notes that error messages are also problematic if you go to an eager
-  implementation.
+- How Reluplex works: Take a trained neural network, and every unit on the
+  neural net becomes part of a huge formula. Then use an SMT solver to
+  determine whether the formula is satisfiable with respect to some theory
+  (like linear real arithmetic).  An eager approach is to convert the whole SMT
+  formula to SAT formula and then use a SAT solver. A lazy approach preserves
+  the underlying structure of the theory though, so we can have a top layer of
+  theory solvers which are each specific to a particular theory.  For example,
+  addition is commutative you can exploit that but its hard if you only have
+  boolean formula.  *Oleg:* notes that error messages are also problematic if
+  you go to an eager implementation.
 
 - Theory of Linear Real Arithmetic, which lets us try multiple representations.
   With activation functions we can also learn complex non-linear functions.
   Unfortunately the LP solver cannot deal with disjunctions as it only takes
-  conjunctions of all its pieces.  This is bad for its solving efficiency, since
-  you need to drop down to the underlying SAT solver.  Replaced LP solver by adding ReLU primitive to the
-  solver code, and the result was a solver that allowed verifying properties of networks 1-2 orders of magnitude better than previous tools.  *KC:* is LP
-  decidable? A: Decidable but performance was slow (intractable)
+  conjunctions of all its pieces.  This is bad for its solving efficiency,
+  since you need to drop down to the underlying SAT solver.  Replaced LP solver
+  by adding ReLU primitive to the solver code, and the result was a solver that
+  allowed verifying properties of networks 1-2 orders of magnitude better than
+  previous tools.  *KC:* is LP decidable? A: Decidable but performance was slow
+  (intractable)
 
 - How to apply this to distributed consistency? Long term aim is to democratise
   the development of these solvers. Replication is the solution to many
@@ -598,3 +601,73 @@ run distributed.
 - *Q Heather:* how is this relevant to Irmin? With these three way merges,
   can add these merge functions to the data structure.  No optimality results
   but the merge functions "just work" using this.
+
+# Day 3 (3rd July 2019)
+
+Starting with a wrapup of the previous day's working groups.
+
+TODO 
+
+## Tiark Rompf
+
+- Tutorial about scala-lms.org
+- Big data systems like Spark and Tensorflow are shifting to a deferred
+  execution model.  Allows the system to look at a query and run an analysis to
+  figure out the right data processing strategy before diving in.  This helps
+  ensure that the data layer at a high performance, whereas the control layer
+  can remain flexible.
+
+
+## Annette Bieniusa
+
+- Access control for weakly consistent systems. Every replica is acting
+  autonomously and accepting both ACL changes and data changes simultaneously.
+  Therefore temporary inconsistency is possible when concurrent modifications
+  are not synchronised.  What should access control look like in such an
+  environment?
+
+- One approach is to use a strongly consistent server (either centralised or
+  decentralised). This is nice clear semantics, but is a synchronisation
+  bottleneck.  Therefore can we have a weakly consistent adhoc server with much
+  greater throughput?  Lets take a systematic approach to this.
+
+- Need to enforce confidentiality, to prevent access to some data.  Start with
+  an intuition, then formally define in temporal logic, then do ACL modelling
+  and evaluate the system built from the formalism.
+
+- Basis of ACLs are to grant a subject the right to execute an operation on an
+  object, to revoke the right and to execute an operation on an object as a
+  subject.  The default policy is that no subject has the right to execute
+  anything, so rights have to be granted first.
+
+- The intuition was specified in Isabelle. Uses notion of linear time, and so
+  temporal logic is a natural step to interpret over possible traces.  Used
+  Abstract Execution (Burckhardt et al, POPL14) as the specific temporal logic.
+  LTL lists all possible traces, and CTL gives tree-shape time with existential
+  properties.
+  
+- EPTL is an event-based parallel temporal logic with the possibility to
+  express systems that may never converge (as opposed to starting with a
+  presupposition of eventual convergence of the system).  *Oleg:* suggests
+  hybrid logic as a way of expressing tense and may also be relevant.  EPTL has
+  propositions over events for operations.
+
+- Conflict resolution on conflict updates is well defined. For example if the
+  profile is set to private and then someone removes all private numbers in
+  parallel, and then a private number is added and the profile is published
+  then some private data is leaked.  Revokes need to take priority over grants
+  to ensure confidentiality can be preserved when system is inconsistent.
+
+- Given an app-specific decide-function as an interpretation of the rights, an
+  abstract execution A of a distributed access control system translates this
+  policy.
+
+- System was implemented in AntidoteDB, based on a modified version of a
+  multi-value register. The read operations returns the minimum over all
+  currently assigned rights.  It is represented as an Antidote CRDT.
+
+- Open problems: how can we ensure there is at least one administrative user in
+  the system. Hard to enforce as its a property of the global state of the
+  system.  Also a malicious user should not be able to permanently take over a
+  replica.
+
