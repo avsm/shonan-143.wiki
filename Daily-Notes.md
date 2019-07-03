@@ -662,6 +662,60 @@ Notes:
 
 TODO
 
+#### WG on Verification under Weak Consistency and RDTs (notes by Gowtham Kaki)
+
+We started the discussion with a review of some related work on weak
+consistency verification, which included Mix[T] by Milano et al from Cornell,
+and Consistency Types from Bornholt et al from Washington. In both these works,
+data is partitioned based on the requirements of consistency, and an emphasis
+is placed on not letting weakly consistent data flow into strongly consistent
+data banks.
+
+On this note we asked the question of whether there are any statistics on
+real-world applications manifestly changing the consistency levels from one
+that is the default in the data store. Chris pointed out that CosmosDB offers 5
+different levels of consistency, including some of the session guarantees such
+as monotonic reads. Applications are required to choose one among these levels
+for every table or view they define, and most applications, i.e., almost 90% of
+them, end up choosing between EC and SC, most likely because they have no idea
+what the semantics of other consistency levels are, and how they relate to
+their applications. There are indeed applications that use weakly consistent
+stores that care deeply about correctness, such as the National Health Service
+(NHS) of UK, which uses Riak (I think) because it never wants to lose a write.
+
+However, even among such applications, there hasn’t been any published evidence
+that choosing an inappropriate consistency level has led to a manifest
+violation of application integrity. Taking these observations into
+consideration, In my opinion, maybe we are focusing on the wrong problem of
+verifying applications under weak consistency. Maybe we should focus on
+synthesizing weakly consistency applications that are soundy or truthy w.r.t
+their sequential specification.
+
+While discussing RDTs, Suresh pointed out that CRDTs and notions of consistency
+are not orthogonal concerns as it is often thought. There exist CRDTs whose
+correctness is crucially dependent on assumptions about the machine model,
+which are never made explicit. For instance, OR-set requires the underlying
+machine to be causally-consistent, which is not part of its Observe-Remove
+semantics. On the related note, Suresh lamented the balkanization of weak
+consistency research which is not letting us take advantage of the problems
+already solved in the weak memory models world.  As several authors have
+observed, there is strong correlation between weak memory and weak consistency,
+yet our vocabulary is so different from the weak memory world, that there is
+not straightforward way to reason about how an algorithm A working under
+assumptions X in weak memory world works in the weak consistency world with a
+different set of assumptions Y. If we can solve this problem by inventing a
+unified model to reason about weak memory and weak consistency, then we can
+bring to bear the benefits of all the hardwork that went into designing correct
+lock-free concurrent data structures (such as those in Java.Util.Concurrent) on
+weak consistency.
+
+With respect to the practical problems, there has been a discussion on the lack
+of formal models that account for partial replication. A sample system with
+partial replication is PRACTI (Belaramani et al). KC proposed research on
+probabilistic consistency enforcement that takes into account the prior
+distribution of consistency in the system. A relevant paper in this direction
+is Ramabaja’s The Bloom Clock.
+
 ## Tiark Rompf
 
 - Tutorial about scala-lms.org
