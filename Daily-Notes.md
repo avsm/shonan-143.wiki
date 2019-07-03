@@ -598,3 +598,33 @@ run distributed.
 - *Q Heather:* how is this relevant to Irmin? With these three way merges,
   can add these merge functions to the data structure.  No optimality results
   but the merge functions "just work" using this.
+
+
+## Language Determined Data Representation (notes by Peter Braam)
+
+To solve a **data-intensive problem** typically one needs *Problem Specification* (not just Program Specification):
+
+```Algorithm + Data + System Architecture```
+
+PL is primarily addressing the study of algorithms.  For data-intensive problems, these are married, not separate.
+
+Examples of relevance: 
+
+- Algorithm  - focused on complexity, efficiency, parallelization
+- Ryan’s talk – compact data representations minimize data cost
+- Adaptive Mesh Refinement – system architecture hugely influential
+- SKA – illustrates difficulties at multiple levels: suitability of SW for data, sufficiently clear problem specifications  
+
+**Opportunity** in solution architecture of data intensive computing. Where we typically see 4 quite separate layers:
+- Problem specification.  Often PDE’s or calculus, mathematics, physics, … or engineering
+- Numerical solution. Discretization, proofs of or belief in convergence.
+- Algorithm
+- System
+
+**Challenge:** design a language that includes data, architectures, problems, and algorithmic information.  Automate much of the above architecture and optimize for metrics along the lines shown above: computational, data, energy, cost efficiency.
+
+Notes: 
+
+1. Paul Kelley’s group and collaborators did this for fluid dynamics   
+2. Are there other good opportunities?
+
