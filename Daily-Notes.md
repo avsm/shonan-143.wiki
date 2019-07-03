@@ -665,8 +665,8 @@ TODO
 #### WG on Verification under Weak Consistency and RDTs (notes by Gowtham Kaki)
 
 We started the discussion with a review of some related work on weak
-consistency verification, which included Mix[T] by Milano et al from Cornell,
-and Consistency Types from Bornholt et al from Washington. In both these works,
+consistency verification, which included MixT by Milano et al from Cornell,
+and Consistency Types from Holt et al from Washington. In both these works,
 data is partitioned based on the requirements of consistency, and an emphasis
 is placed on not letting weakly consistent data flow into strongly consistent
 data banks.
@@ -708,6 +708,10 @@ unified model to reason about weak memory and weak consistency, then we can
 bring to bear the benefits of all the hardwork that went into designing correct
 lock-free concurrent data structures (such as those in Java.Util.Concurrent) on
 weak consistency.
+
+(Lindsey: I propose replacing "machine" above with "system model of message delivery")
+
+(Lindsey: I think that Burckhardt's RDT specification framework might already be this unified model.  My student Sohum Banerjea had [a blog post about this in my seminar last fall](http://composition.al/CMPS290S-2018-09/2018/11/17/time-is-partial-or-why-do-distributed-consistency-models-and-weak-memory-models-look-so-similar-anyway.html).) 
 
 With respect to the practical problems, there has been a discussion on the lack
 of formal models that account for partial replication. A sample system with
