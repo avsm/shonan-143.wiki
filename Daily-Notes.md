@@ -610,7 +610,33 @@ run distributed.
 There was a twitter thread [on OS "multicalls"](https://twitter.com/vegard_no/status/1146118626380079104?s=21), which is one thing we talked about in the "Stack Squashing" session.
 The thread cites [this paper](https://www.betriebssysteme.org/wp-content/uploads/2018/10/FGBS2018_paper_14.pdf) which discusses the increasing relevance of these ideas in light of Meltdown/Spectre. There's also a recent [blog post](https://blog.regehr.org/archives/1676) by John Regehr on related topics.
 
-#### Language-determined data representation
+#### Language-Determined Data Representation (notes by Peter Braam)
 
-#### Application Drivers
+To solve a **data-intensive problem** typically one needs *Problem Specification* (not just Program Specification):
 
+```Algorithm + Data + System Architecture```
+
+PL is primarily addressing the study of algorithms.  For data-intensive problems, these are married, not separate.
+
+Examples of relevance: 
+
+- Algorithm  - focused on complexity, efficiency, parallelization
+- Ryan’s talk – compact data representations minimize data cost
+- Adaptive Mesh Refinement – system architecture hugely influential
+- SKA – illustrates difficulties at multiple levels: suitability of SW for data, sufficiently clear problem specifications  
+
+**Opportunity** in solution architecture of data intensive computing. Where we typically see 4 quite separate layers:
+- Problem specification.  Often PDE’s or calculus, mathematics, physics, … or engineering
+- Numerical solution. Discretization, proofs of or belief in convergence.
+- Algorithm
+- System
+
+**Challenge:** design a language that includes data, architectures, problems, and algorithmic information.  Automate much of the above architecture and optimize for metrics along the lines shown above: computational, data, energy, cost efficiency.
+
+Notes: 
+
+1. Paul Kelley’s group and collaborators did this for fluid dynamics   
+2. Are there other good opportunities?
+
+
+ #### Application Drivers
