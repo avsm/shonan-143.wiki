@@ -711,7 +711,7 @@ weak consistency.
 
 (Lindsey: I propose replacing "machine" above with "system model of message delivery")
 
-(Lindsey: I think that Burckhardt's RDT specification framework might already be this unified model.  My student Sohum Banerjea had [a blog post about this in my seminar last fall](http://composition.al/CMPS290S-2018-09/2018/11/17/time-is-partial-or-why-do-distributed-consistency-models-and-weak-memory-models-look-so-similar-anyway.html).) 
+(Lindsey: I think that Burckhardt's RDT specification framework might already be this unified model.  Sohum Banerjea had [a blog post about this in my seminar last fall](http://composition.al/CMPS290S-2018-09/2018/11/17/time-is-partial-or-why-do-distributed-consistency-models-and-weak-memory-models-look-so-similar-anyway.html).) 
 
 With respect to the practical problems, there has been a discussion on the lack
 of formal models that account for partial replication. A sample system with
