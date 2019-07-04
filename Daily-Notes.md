@@ -875,8 +875,37 @@ TODO notes
   The intuition is that we know how to differentiate between positive and
   negative samples without knowing more about the underlying structure, so can
   we use this to derive formal specs.
-- Use polyhedras to build a hypothesis domain -- a machine learning techniqueue
+- Use polyhedras to build a hypothesis domain -- a machine learning technique
   for invariants of functions.  First challenge is that we must overcome is
   that we will need nonlinear classifiers for non trivial problem domain.
   First take to solve this is to break it down into a smaller set of linear
   problems (using linear classification).
+- Call linear classification by leveraging its ability to infer high quality
+  classifiers even from data that isnt linearly separable.  To be safe, call
+  the linear classification recursively until all the samples are cleanly
+  separated. 
+- Cn we generalise the learnt invariant solely using the data from which the
+  linear classifiers are produced?  This is so we can throw the invariants at
+  Z3 which will fall over if the learned classifiers are too complex.  The
+  machine learning community optimises techniques like decision tree learning
+  to come up with the smallest explanation for a smallest condition.  So we
+  need to apply this to figure out how to separate our learned invariants to
+  get the smallest set.
+- Intuitively, we want to find an inductive invariant that holds over arbitrary
+  executions of a loop. We start knowing there is a bad state that we know
+  about (lets assume we know there exists a bad state), and we are looking for
+  an invariant that lets us live in a good state only.  An example we pick
+  might put us into a bad state, or it might put us in a region we know about.
+  We ask Z3 to give us a particular region and asking for a transition from
+  that region to the bad state. If it does, then we iteratively weaken the
+  invariant until it cant.
+- To automate this, takes C code with a learner that reasons symbolically.  It
+  held up well against many other existing systems (see paper).
+- Machine learning is synergistic with many of our verification goals.
+- SynthML: can we also apply this to neural network models to verify that it is
+  sound. Dont want to open up the network to learn it; we want to treat it as a
+  black box to verify it.
+- Example of an inverted pendulum.  If we have a state transition function,
+  then can use that as a spec. This function is not directly used since the
+  neural network is faster, but the state transition function can remain a
+  useful spec.
