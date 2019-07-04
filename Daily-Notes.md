@@ -783,11 +783,9 @@ is Ramabaja’s The Bloom Clock.
   system.  Also a malicious user should not be able to permanently take over a
   replica.
 
-# Day 3 (3rd July 2019)
+# Day 4 (4th July 2019)
 
-Starting with Chris.
-
-
+Starting with talks in the morning.
 
 ### Chris Meiklejohn 
 
@@ -796,18 +794,89 @@ Starting with Chris.
 
 Testing REAL distributed applications.
 
-Motivation: Distributed programming is difficult due to network uncertainly. Abstract unrealistic assumptions often do not hold when put to practice. State-of-the-art: (1) Specification based model checking (AWS). Spec different from implementation. TLA+/SPIN. (2) Chaos engineering. No models. Test everything in production. Ryan: (You need the infra structure to do fault injection. Most chaos engineering approaches crash nodes. Are there other approaches. There are very few approaches that do message reordering. Intercept gRPC. And reorder. 
+Motivation: Distributed programming is difficult due to network uncertainly.
+Abstract unrealistic assumptions often do not hold when put to practice.
+State-of-the-art: (1) Specification based model checking (AWS). Spec different
+from implementation. TLA+/SPIN. (2) Chaos engineering. No models. Test
+everything in production. Ryan: (You need the infra structure to do fault
+injection. Most chaos engineering approaches crash nodes. Are there other
+approaches. There are very few approaches that do message reordering. Intercept
+gRPC. And reorder. 
 
 Goal: Fault injection as part of the development process. Must be fast!
 
-Example: 2pc. Assume 4 participants. If you only consider message omissions: 2^12 possible executions. 9 executions deadlock. Takes a long time to exhaustively test in practice. Another variants of TPC is Collaborative Termination Protocol (CTP). Extension of 2PC to resolve 9 deadlocks. 2 ^ 12 (2PC) + 2 ^ 27 (CTP) executions.
+Example: 2pc. Assume 4 participants. If you only consider message omissions:
+2^12 possible executions. 9 executions deadlock. Takes a long time to
+exhaustively test in practice. Another variants of TPC is Collaborative
+Termination Protocol (CTP). Extension of 2PC to resolve 9 deadlocks. 2 ^ 12
+(2PC) + 2 ^ 27 (CTP) executions.
 
-Instead, we want to do Equivalence Partitioned Fault Injection. Intuition: start working from correct execution and reason backwards. Generate a trace and omit things to trigger a fault. Dynamically lots of executions. Idea is to partition the execution using lightweight static analysis in to equivalence classes and then only test one execution in each equivalence class. Small dynamic component to remove false positive. We also provide code coverage metrics. 
+Instead, we want to do Equivalence Partitioned Fault Injection. Intuition:
+start working from correct execution and reason backwards. Generate a trace and
+omit things to trigger a fault. Dynamically lots of executions. Idea is to
+partition the execution using lightweight static analysis in to equivalence
+classes and then only test one execution in each equivalence class. Small
+dynamic component to remove false positive. We also provide code coverage
+metrics. 
 
-How to cut down the search space? Small static analysis over Erlang code to capture causal dependency between the messages to rule out impossible executions. In 2PC, if the coordinator never sends prepare message, then the participants don't send vote message. Rule that execution out. We allow static analysis refinements to express these application specific rules as the static analysis does not reason about number of message without annotations. Risk: Refinements are written by developers. How do you know a refinement is correct? We test the system to produce a counter example that violates the refinements. We only look at violates the weakest precondition. Dynamic analysis to only pick one member of each equivalence class. Execution is multiple nodes on a single machine. We get code coverage report from all of the nodes. 
+How to cut down the search space? Small static analysis over Erlang code to
+capture causal dependency between the messages to rule out impossible
+executions. In 2PC, if the coordinator never sends prepare message, then the
+participants don't send vote message. Rule that execution out. We allow static
+analysis refinements to express these application specific rules as the static
+analysis does not reason about number of message without annotations. Risk:
+Refinements are written by developers. How do you know a refinement is correct?
+We test the system to produce a counter example that violates the refinements.
+We only look at violates the weakest precondition. Dynamic analysis to only
+pick one member of each equivalence class. Execution is multiple nodes on a
+single machine. We get code coverage report from all of the nodes. 
 
-Prototype: Filibuster -- Deterministic distributed runtime for Erlang programming language. Built upon previous work, partisan, a high performance distribution layer for Erlang. Record all the messages and then replay using the message trace. Determinism only at the message level; If I send the same message, the application must behave the same.
+Prototype: Filibuster -- Deterministic distributed runtime for Erlang
+programming language. Built upon previous work, partisan, a high performance
+distribution layer for Erlang. Record all the messages and then replay using
+the message trace. Determinism only at the message level; If I send the same
+message, the application must behave the same.
 
-Preliminary Results: Evaluated three well-known atomic commit protocol. Compared to the state of the art lineage-driven fault injection. Slower than SAT based techniques because we run actual code. 
+Preliminary Results: Evaluated three well-known atomic commit protocol.
+Compared to the state of the art lineage-driven fault injection. Slower than
+SAT based techniques because we run actual code. 
 
-Drawbacks: (a) protocols that flood the network with the same messages such as gossip protocol, Demerara anti-entropy. (b) Amount of memory requirements for (> 30+ messages) becomes very high due to schedule explosion. (c) Relies on user-defined refinements. 
+Drawbacks: (a) protocols that flood the network with the same messages such as
+gossip protocol, Demerara anti-entropy. (b) Amount of memory requirements for
+(> 30+ messages) becomes very high due to schedule explosion. (c) Relies on
+user-defined refinements. 
+
+## Anil Madhavapeddy
+
+TODO notes
+
+## Aggelos 
+
+TODO notes
+
+## Suresh Jagannathan
+
+- Specifications should be sufficient to derive invariants. We are thinking at a
+  level of sophistication which is different from the level a developer is
+  working at (e.g. complex loop invariants with state machines that are
+  attached to functions as pre or post conditions).
+- Then we have programs with machine learning components. This generates a
+  non-linear non-convex neural network that's very different from the sorts of
+  things we normally specify. But there clearly are reasonable post-conditions
+  ("dont crash that self driving car into a tree") that should be mappable back
+  to software.
+- There is a common thread through this software that there is some program
+  invariants that we can discover.
+- Core idea: use the verifier as a source of data to draw from all parts of the
+  system being examined. Then use examples of valid programs to construct
+  counterexamples to refine the spec.
+- Data-driven invariant inference (PLDI 18, A Data Driven CHC Solver) describes
+  a system that can figure out loop invariants from a few examples of data.
+  The intuition is that we know how to differentiate between positive and
+  negative samples without knowing more about the underlying structure, so can
+  we use this to derive formal specs.
+- Use polyhedras to build a hypothesis domain -- a machine learning techniqueue
+  for invariants of functions.  First challenge is that we must overcome is
+  that we will need nonlinear classifiers for non trivial problem domain.
+  First take to solve this is to break it down into a smaller set of linear
+  problems (using linear classification).
