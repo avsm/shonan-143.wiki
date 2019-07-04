@@ -908,4 +908,14 @@ TODO notes
 - Example of an inverted pendulum.  If we have a state transition function,
   then can use that as a spec. This function is not directly used since the
   neural network is faster, but the state transition function can remain a
-  useful spec.
+  useful spec. This is mainly true for cyber physical systems but not
+  necessarily all uses of neural nets.
+- Build a network and a problem and generate a program using program synthesis
+  and verify it using off-the-shelf techniques.  This lets us approximate a
+  neural policy as a program.  As a result we dont have to replace the neural
+  network, but we can still make asynchronous course corrections. We never
+  run the program and the network together, but the program is just-in-time
+  executed when there is an issue with the neural net.
+- Can overapproximate -- as long as we are anywhere close to a bad state
+  and then run the synthesised progrm in the bad case.  Counterexample
+  Guided Inductive Synthesis (CEGIS).
